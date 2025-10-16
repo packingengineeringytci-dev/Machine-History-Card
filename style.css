@@ -1,0 +1,433 @@
+/* Global Reset and Base Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+:root {
+    --primary-color: #007bff;
+    --shadow-light: #ffffff;
+    --red-color: #dc3545;
+    --green-color: #28a745;
+    --blue-color: #17a2b8;
+    /* iOS 16/17 Style Colors */
+    --ios-bg-start: #2a3447; /* Darker blue/grey for depth */
+    --ios-bg-end: #121a28;
+}
+
+body {
+    /* iOS Depth Background: Gradient Dark */
+    background: linear-gradient(135deg, var(--ios-bg-start) 0%, var(--ios-bg-end) 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: #f0f0f3; /* Light text for dark background */
+    overflow-x: hidden;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ------------------------------------- */
+/* 1. Login Screen Styling (Floating iOS/Glassmorphism) */
+/* ------------------------------------- */
+
+#login-container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-box {
+    position: relative;
+    z-index: 10;
+    width: 90%;
+    max-width: 400px;
+    /* Floating Glass Effect */
+    background: rgba(255, 255, 255, 0.08); 
+    border-radius: 20px; 
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37); 
+    backdrop-filter: blur(15px); 
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 40px;
+    color: white;
+    transition: transform 0.3s ease-out;
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 30px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.login-header i {
+    font-size: 4rem;
+    color: #89e7ff; 
+    margin-bottom: 10px;
+}
+
+/* Input Styles for Login */
+.input-group {
+    position: relative;
+    margin-bottom: 25px;
+}
+.input-group input {
+    width: 100%;
+    padding: 15px 15px 5px 15px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    font-size: 1rem;
+    color: white;
+    outline: none;
+    transition: border-color 0.3s, background 0.3s;
+}
+.input-group input:focus {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: #89e7ff;
+}
+.input-group input::placeholder {
+    color: transparent;
+}
+.input-group label {
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    transform: translateY(-50%);
+    color: rgba(255, 255, 255, 0.6);
+    pointer-events: none;
+    transition: all 0.3s ease;
+}
+.input-group input:focus + label,
+.input-group input:not(:placeholder-shown) + label {
+    top: 5px;
+    font-size: 0.75rem;
+    color: #89e7ff;
+    transform: translateY(0);
+}
+.error-message {
+    color: #ffda6a;
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+    text-align: center;
+}
+
+.login-btn {
+    width: 100%;
+    margin-top: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3), inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+    background: #007bff;
+    color: white !important;
+    border: none;
+}
+.login-btn:hover {
+    background: #0066cc;
+}
+
+
+/* ------------------------------------- */
+/* 2. Main App Container & Dashboard (Depth/Dark UI) */
+/* ------------------------------------- */
+
+#app-container {
+    width: 95%;
+    max-width: 1200px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    min-height: 90vh;
+    border-radius: 25px;
+    padding: 30px;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 30px;
+}
+
+.dashboard-header h1 {
+    color: #89e7ff;
+    font-size: 2rem;
+    border-left: 5px solid #89e7ff;
+    padding-left: 15px;
+    font-weight: 600;
+}
+
+/* Common Button Styles */
+.neumorphic-btn {
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4), inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+    border: none;
+    outline: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.neumorphic-btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.red-btn { background-color: #dc3545 !important; }
+.blue-btn { background-color: #17a2b8 !important; }
+.green-btn { background-color: #28a745 !important; }
+
+/* Accordion Menu */
+.accordion-menu {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+.accordion-item {
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    overflow: hidden;
+}
+.accordion-button {
+    color: white !important;
+    background: rgba(255, 255, 255, 0.05);
+    box-shadow: none;
+    width: 100%;
+    justify-content: space-between;
+}
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease-out;
+    padding: 0 15px;
+    background: rgba(0, 0, 0, 0.2); 
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.accordion-content.show {
+    max-height: 800px;
+    padding: 15px;
+    overflow-y: auto; 
+}
+
+/* Machine List */
+.machine-list li.main-machine {
+    font-weight: 500;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 12px;
+    border-left: 4px solid #89e7ff;
+    margin-bottom: 8px;
+    border-radius: 5px;
+    cursor: pointer;
+    color: #f0f0f3;
+}
+.machine-list li.main-machine:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: #89e7ff;
+}
+
+
+/* ------------------------------------- */
+/* 3. Detail Page Styling (Floating iOS/Side Layout) */
+/* ------------------------------------- */
+
+.detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+}
+
+#detail-title {
+    font-size: 1.5rem;
+    color: #f0f0f3;
+    flex-grow: 1;
+    text-align: center;
+    font-weight: 700;
+}
+
+.detail-content-wrapper {
+    /* Main Layout: Image (Sidebar) on the left, Details on the right */
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    padding: 30px;
+    display: grid;
+    grid-template-columns: 300px 1fr; /* 300px for Sidebar, rest for content */
+    gap: 30px;
+    max-width: 1000px; 
+    margin: 0 auto;
+    border-radius: 15px;
+}
+
+@media (max-width: 900px) {
+    .detail-content-wrapper {
+        grid-template-columns: 1fr; /* Single column for mobile */
+        padding: 20px;
+    }
+}
+
+/* Left Sidebar: Image and Basic Info */
+.machine-image-container {
+    text-align: center;
+    margin-bottom: 25px;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.machine-image-container img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(137, 231, 255, 0.3);
+    object-fit: cover;
+}
+
+.machine-image-container p.caption {
+    margin-top: 10px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #89e7ff;
+}
+
+/* Detail Sections (Right Main Content) */
+.detail-section {
+    margin-bottom: 25px;
+    padding: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.2); 
+}
+
+.detail-section h4 {
+    color: #89e7ff;
+    font-size: 1.3rem;
+    border-left: 4px solid #28a745;
+    padding-left: 10px;
+}
+
+.detail-info p {
+    margin: 8px 0;
+    padding-left: 15px;
+    border-left: 1px dotted rgba(255, 255, 255, 0.2);
+    color: #ccc;
+}
+
+.detail-info strong {
+    color: #f0f0f3;
+    font-weight: 600;
+}
+
+
+/* ------------------------------------- */
+/* 4. Print Styles for PDF Export (A4 Optimization) */
+/* ------------------------------------- */
+
+/* ------------------------------------- */
+/* 4. Print Styles for PDF Export (A4 Optimization) - PORTRAIT FIX */
+/* ------------------------------------- */
+
+@media print {
+    /* *** A4 Size Setting: Portrait (ဒေါင်လိုက်) အဖြစ် သတ်မှတ်ခြင်း *** */
+    @page {
+        size: A4 portrait; 
+        margin: 1.5cm; 
+    }
+
+    /* Reset dark mode styles for printing */
+    body.print-mode, #app-container.print-mode {
+        background: white !important;
+        color: #333 !important;
+        box-shadow: none !important;
+        border: none !important;
+        backdrop-filter: none !important;
+        padding: 0 !important;
+    }
+    
+    /* Hide header and reset main layout */
+    .detail-header { display: none !important; }
+
+    .detail-content-wrapper {
+        /* A4 print အတွက် Layout ကို Single Column အဖြစ် ပြန်ပြောင်းပါ */
+        display: block !important; 
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        max-width: 100%;
+    }
+    
+    /* Image Section layout for A4 print */
+    .detail-sidebar {
+        width: 100%;
+        margin-bottom: 20px;
+        /* Sidebar အတွင်းရှိ Info section ကို Print ထုတ်ရာတွင် ဖယ်ထားခြင်း (Optional) 
+           အဓိက Detail များကို Main Content တွင်သာထားလိုပါက 
+        */
+        /* .detail-sidebar .detail-section { display: none; } */
+    }
+
+    .machine-image-container {
+        /* Image ကို ဘယ်ဘက်ကပ်ပြီး Detail Title နဲ့ တွဲပြရန် */
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        text-align: left;
+        background: none !important;
+        border: none !important;
+        padding: 0 15px 10px 0; /* အပေါ်အောက် အနည်းငယ် ခြားရန် */
+        border-bottom: 2px solid #333; /* ခေါင်းစဉ်ကို မျဉ်းတားရန် */
+    }
+
+    .machine-image-container img {
+        max-width: 180px; /* Portrait အတွက် ပုံအနည်းငယ် ကြီးစေရန် */
+        height: auto;
+        box-shadow: none !important;
+    }
+
+    .machine-image-container p.caption {
+        font-size: 1.5rem; /* စက်နာမည်ကို ပိုမိုကြီးမားစေရန် */
+        color: #333 !important;
+        margin: 0;
+        font-weight: 700;
+    }
+    
+    /* Detail Sections for A4 */
+    .detail-section {
+        margin-top: 15px;
+        border: 1px solid #ccc;
+        page-break-inside: avoid; /* စာမျက်နှာ မကွဲအောင် */
+        background: #fff !important;
+        box-shadow: none !important;
+    }
+    
+    .detail-section h4 {
+        color: #000 !important;
+        border-left-color: #000 !important;
+        font-size: 1.2rem;
+    }
+
+    .detail-info p {
+        color: #555 !important;
+        border-left-color: #ccc !important;
+    }
+
+    .detail-info strong {
+        color: #333 !important;
+    }
+}

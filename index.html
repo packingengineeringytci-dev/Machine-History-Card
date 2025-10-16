@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Machine History Tracker (iOS Floating Design)</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="login-container">
+        <div class="login-box">
+            <div class="login-header">
+                <i class="fas fa-microchip"></i>
+                <h2>MACHINE HISTORY LOGIN</h2>
+            </div>
+            <form id="login-form">
+                <div class="input-group">
+                    <input type="text" id="username" placeholder=" " required autocomplete="username">
+                    <label for="username"><i class="fas fa-user"></i> Username</label>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="password" placeholder=" " required autocomplete="current-password">
+                    <label for="password"><i class="fas fa-lock"></i> Password</label>
+                </div>
+                <p id="login-message" class="error-message"></p>
+                <button type="submit" class="neumorphic-btn login-btn">
+                    <i class="fas fa-sign-in-alt"></i> SIGN IN
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div id="app-container" class="hidden">
+        
+        <div id="history-dashboard" class="view-panel active">
+            <div class="dashboard-header">
+                <h1><i class="fas fa-layer-group"></i> Production Line Overview</h1>
+                <button id="logout-btn" class="neumorphic-btn red-btn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+            
+            <div class="dashboard-main">
+                <h2>Select Production Line</h2>
+                
+                <div class="accordion-menu">
+                    <div class="accordion-item" data-line="2">
+                        <button class="neumorphic-btn accordion-button">
+                            <i class="fas fa-stream"></i> Line 2 
+                            <i class="fas fa-chevron-down arrow-icon"></i>
+                        </button>
+                        <div class="accordion-content">
+                            <ul class="machine-list"></ul>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item" data-line="3">
+                        <button class="neumorphic-btn accordion-button">
+                            <i class="fas fa-stream"></i> Line 3 
+                            <i class="fas fa-chevron-down arrow-icon"></i>
+                        </button>
+                        <div class="accordion-content">
+                            <ul class="machine-list"></ul>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item" data-line="4">
+                        <button class="neumorphic-btn accordion-button">
+                            <i class="fas fa-stream"></i> Line 4 
+                            <i class="fas fa-chevron-down arrow-icon"></i>
+                        </button>
+                        <div class="accordion-content">
+                            <ul class="machine-list"></ul>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item" data-line="5">
+                        <button class="neumorphic-btn accordion-button">
+                            <i class="fas fa-stream"></i> Line 5 
+                            <i class="fas fa-chevron-down arrow-icon"></i>
+                        </button>
+                        <div class="accordion-content">
+                            <ul class="machine-list"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="machine-detail" class="view-panel hidden">
+            <div class="detail-header">
+                <button id="back-btn" class="neumorphic-btn blue-btn">
+                    <i class="fas fa-arrow-left"></i> Back to Lines
+                </button>
+                <h2 id="detail-title"></h2> <button id="print-pdf-btn" class="neumorphic-btn green-btn">
+                    <i class="fas fa-print"></i> Print to PDF
+                </button>
+            </div>
+            
+            <div id="detail-content" class="detail-content-wrapper">
+                </div>
+        </div>
+        
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
